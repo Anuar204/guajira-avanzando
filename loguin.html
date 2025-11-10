@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guajira Avanzando — Login</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="inicio.html"><span class="dot" aria-hidden="true"></span><strong>Guajira Avanzando</strong></a>
+    <nav class="site-nav">
+      <a href="inicio.html">Inicio</a>
+      <a href="caracteristicas.html">Características</a>
+      <a class="is-active" href="loguin.html#login">Login</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__text">
+        <span class="pill">Demo local · HTML + CSS + JS</span>
+        <h1>Inicia sesión o crea tu cuenta</h1>
+        <p>Accede como <b>Docente</b> o <b>Estudiante</b>. Todo se guarda localmente.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#login">Ir al formulario</a>
+          <button id="btnReset" class="btn btn-ghost">Reset demo</button>
+        </div>
+      </div>
+
+      <div class="hero__card card" id="login" aria-label="Tarjeta de login">
+        <h2 style="margin-bottom:10px;">Iniciar sesión</h2>
+
+        <div class="form-group">
+          <label for="login-user"><b>Usuario</b></label>
+          <input id="login-user" type="text" placeholder="p. ej. ana, luis, maria" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass"><b>Contraseña</b></label>
+          <input id="login-pass" type="password" placeholder="••••" autocomplete="current-password" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%;">Iniciar sesión</button>
+
+        <small class="muted" style="display:block;margin-top:10px;">
+          Demo: ana/1234 · luis/1234 (Docentes) · maria/1234 · diego/1234 · sofia/1234
+        </small>
+
+        <hr style="margin:14px 0; border:none; border-top:1px solid #eef2ff;">
+
+        <details id="create-student">
+          <summary><b>Crear nuevo estudiante</b></summary>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="new-name">Nombre</label>
+            <input id="new-name" type="text" placeholder="Nombre y apellido" />
+          </div>
+          <div class="form-group">
+            <label for="new-username">Usuario</label>
+            <input id="new-username" type="text" placeholder="usuario (minúsculas, sin espacios)" />
+          </div>
+          <div class="form-group">
+            <label for="new-password">Contraseña</label>
+            <input id="new-password" type="password" placeholder="••••" />
+          </div>
+          <button id="btnCreateStudent" class="btn btn-ghost" style="width:100%;">Registrar estudiante</button>
+          <small class="muted" style="display:block;margin-top:8px;">
+            Se registrará en este navegador y podrás iniciar sesión de inmediato.
+          </small>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> Guajira Avanzando</small>
+  </footer>
+
+  <!-- Si usas utils/core.js, cárgalo antes -->
+  <!-- <script src="./js/utils/core.js"></script> -->
+  <script src="./js/script.js"></script>
+</body>
+</html>

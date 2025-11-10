@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guajira Avanzando — Panel Docente</title>
+  <!-- Estilos globales y del panel -->
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/docente.css" />
+</head>
+<body>
+  <header class="ga-header">
+    <div class="container">
+      <h1>Guajira Avanzando — Docente</h1>
+
+      <nav class="ga-nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#cursos" class="is-active" aria-current="page">Mis Cursos</a></li>
+          <li><a href="#tareas">Tareas</a></li>
+          <li><a href="#asistencia">Asistencia</a></li>
+        </ul>
+      </nav>
+
+      <!-- Caja de sesión -->
+      <div class="ga-userbox">
+        <span id="doc-user-name" class="ga-user-name">—</span>
+        <button id="btn-logout" type="button" class="ga-logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ga-main">
+    <!-- ===== MIS CURSOS ===== -->
+    <section id="cursos" class="ga-section">
+      <h2>Mis Cursos</h2>
+
+      <!-- Selector de curso activo -->
+      <div class="ga-card ga-row">
+        <label for="select-curso"><strong>Curso activo:</strong></label>
+        <select id="select-curso"></select>
+        <button id="btn-nuevo-curso" type="button">Nuevo curso</button>
+      </div>
+
+      <!-- Lista de cursos del docente -->
+      <div id="cursos-list" class="ga-grid"></div>
+
+      <!-- Modal/overlay para crear curso -->
+      <dialog id="dlg-curso">
+        <form method="dialog" id="form-curso">
+          <h3>Nuevo curso</h3>
+          <label>Nombre del curso
+            <input type="text" id="curso-titulo" required />
+          </label>
+          <menu>
+            <button value="cancel">Cancelar</button>
+            <button id="btn-guardar-curso" value="default">Guardar</button>
+          </menu>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- ===== TAREAS ===== -->
+    <section id="tareas" class="ga-section">
+      <h2>Tareas del curso</h2>
+
+      <form id="form-tarea" class="ga-card ga-row">
+        <input type="text" id="tarea-titulo" placeholder="Título de la tarea" required />
+        <input type="date" id="tarea-fecha" required />
+
+        <!-- NUEVO: adjunto para la tarea -->
+        <input
+          type="file"
+          id="tarea-archivo"
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.gif"
+          style="max-width:280px"
+        />
+
+        <button type="submit" id="btn-crear-tarea">Crear tarea</button>
+      </form>
+
+      <!-- Lista de tareas del curso activo -->
+      <div id="tareas-list" class="ga-list"></div>
+    </section>
+
+    <!-- ===== ASISTENCIA ===== -->
+    <section id="asistencia" class="ga-section">
+      <h2>Asistencia (hoy)</h2>
+
+      <!-- Listado de estudiantes inscritos al curso activo -->
+      <div id="asistencia-list" class="ga-list"></div>
+
+      <!-- Resumen del día -->
+      <div id="asistencia-resumen" class="ga-card">
+        <small class="ga-muted">Marcados presentes: <span id="asistencia-presentes">0</span></small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ga-footer">
+    <p>© <span id="year"></span> Guajira Avanzando — Docente</p>
+  </footer>
+
+  <!-- Lógica del panel docente -->
+  <script src="./js/docente.js"></script>
+</body>
+</html>

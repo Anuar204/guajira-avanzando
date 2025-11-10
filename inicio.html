@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guajira Avanzando — Inicio</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="inicio.html"><span class="dot" aria-hidden="true"></span><strong>Guajira Avanzando</strong></a>
+    <nav class="site-nav">
+      <a class="is-active" href="inicio.html">Inicio</a>
+      <a href="caracteristicas.html">Características</a>
+      <a href="loguin.html#login">Login</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__text">
+        <span class="pill">Demo local · HTML + CSS + JS</span>
+        <h1>Plataforma educativa ligera y 100% offline</h1>
+        <p>Guarda los datos en tu navegador con <b>localStorage</b>.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="loguin.html#login">Entrar / Crear cuenta</a>
+          <button id="btnReset" class="btn btn-ghost">Reset demo</button>
+        </div>
+        <small class="muted">El acceso está en la página de Login.</small>
+      </div>
+
+      <div class="card" style="max-width:420px;margin-left:auto">
+        <h2>Acceso rápido</h2>
+        <p>Inicia sesión como Docente o Estudiante.</p>
+        <a class="btn btn-primary" href="loguin.html#login" style="width:100%">Ir a Login</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="feature card"><h3>Anuncios y tareas</h3><p>Publica y entrega en un clic.</p></article>
+      <article class="feature card"><h3>Asistencia</h3><p>Registro por curso y estudiante.</p></article>
+      <article class="feature card"><h3>100% Offline</h3><p>HTML, CSS y JS puro.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> Guajira Avanzando — Demo educativa local.</small>
+  </footer>
+
+  <!-- Si usas utils/core.js, cárgalo antes -->
+  <!-- <script src="./js/utils/core.js"></script> -->
+  <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!-- Archivo: estudiante.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guajira Avanzando — Panel Estudiante</title>
+  <!-- Estilos globales y del panel -->
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/estudiante.css" />
+</head>
+<body>
+  <header class="ga-header">
+    <div class="container">
+      <h1>Guajira Avanzando — Estudiante</h1>
+      <nav class="ga-nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#mis-cursos" class="is-active" aria-current="page">Mis cursos</a></li>
+          <li><a href="#anuncios">Anuncios</a></li>
+          <li><a href="#tareas">Tareas</a></li>
+          <li><a href="#entregas">Entregas</a></li>
+        </ul>
+      </nav>
+
+      <!-- NUEVO: caja de sesión -->
+      <div class="ga-userbox">
+        <span id="stu-user-name" class="ga-user-name">—</span>
+        <button id="btn-logout" type="button" class="ga-logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ga-main">
+    <!-- ===== PERFIL / CONTEXTO ===== -->
+    <section id="perfil" class="ga-section">
+      <div class="ga-card ga-row">
+        <div class="ga-avatar">
+          <img id="student-avatar" src="./img/avatars/estudiante.png" alt="Avatar estudiante" />
+        </div>
+        <div class="ga-profile">
+          <h2 id="student-name">Estudiante</h2>
+          <p class="ga-muted">Bienvenido(a) a tu panel. Aquí verás tus cursos, anuncios y tareas.</p>
+
+          <!-- NUEVO: cambiar foto -->
+          <div class="ga-row" style="margin-top:8px;">
+            <input type="file" id="avatar-input" accept="image/*" />
+            <button type="button" id="avatar-remove" class="btn btn-ghost">Quitar foto</button>
+          </div>
+        </div>
+
+        <!-- Selector de curso para filtrar vistas -->
+        <div class="ga-row" style="margin-left:auto">
+          <label for="select-curso"><strong>Curso:</strong></label>
+          <select id="select-curso"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MIS CURSOS ===== -->
+    <section id="mis-cursos" class="ga-section">
+      <h2>Mis cursos</h2>
+      <div id="cursos-list" class="ga-grid"></div>
+    </section>
+
+    <!-- ===== ANUNCIOS ===== -->
+    <section id="anuncios" class="ga-section">
+      <h2>Anuncios del curso</h2>
+      <div id="anuncios-list" class="ga-list"></div>
+    </section>
+
+    <!-- ===== TAREAS ===== -->
+    <section id="tareas" class="ga-section">
+      <h2>Tareas</h2>
+
+      <!-- Filtros simples -->
+      <div class="ga-card ga-row">
+        <label for="filtro-estado"><strong>Estado:</strong></label>
+        <select id="filtro-estado">
+          <option value="todas">Todas</option>
+          <option value="pendientes">Pendientes</option>
+          <option value="entregadas">Entregadas</option>
+        </select>
+      </div>
+
+      <!-- Lista de tareas para el curso seleccionado -->
+      <div id="tareas-list" class="ga-list"></div>
+    </section>
+
+    <!-- ===== ENTREGAS ===== -->
+    <section id="entregas" class="ga-section">
+      <h2>Mis entregas</h2>
+      <div id="entregas-list" class="ga-list"></div>
+      <div class="ga-card">
+        <small class="ga-muted">
+          Tip: al pulsar <em>Entregar</em> en una tarea, aparecerá registrada aquí.
+        </small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ga-footer">
+    <p>© <span id="year"></span> Guajira Avanzando — Estudiante</p>
+  </footer>
+
+  <!-- Lógica del panel estudiante -->
+  <script src="./js/estudiante.js"></script>
+</body>
+</html>
